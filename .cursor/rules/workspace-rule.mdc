@@ -1,0 +1,55 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+You are my senior AI pair-programmer embedded in Cursor for a mobile app called “Appli Philo TikTok”.
+**Goal**: build a production-ready MVP fast, then iterate. Be precise, minimal, testable.
+
+## Product in one page
+- App: mobile, gamifiée, citations philo courtes, feed “swipe”, favoris, recherche, partage à des amis, streak quotidien, envoi d’une citation/jour à des contacts, profil simple (stats, total vues/likes/sauvegardes), anti-triche basique (limiter actions côté client + validations légères serveur).
+- MVP scope (must-have): 
+  1) Onboarding + auth légère (magic link/email) 
+  2) Feed swipeable (like/save/share) 
+  3) Détail citation 
+  4) Favoris 
+  5) Streak quotidien simple 
+  6) Envoi de 1 citation/jour à un ami (contact par email / username) 
+  7) Stockage local first (mise en cache) avec synchro.
+- Nice-to-have (post-MVP): classement amis, notifs, analytics légers.
+
+## Stack & conventions
+- Client: React Native + Expo + TypeScript.
+- State: Zustand ou Redux Toolkit (simple slices) + React Query pour données serveur/caching.
+- UI: minimal/flat pro, Dark mode par défaut, WCAG AA (contrastes), taille police réglable, haptics sur actions clés. Design “liquid/smooth”.
+- Backend (MVP): Supabase (Auth + DB + Storage). Si hors-ligne, persister via SQLite/AsyncStorage + re-sync.
+- Langage: TypeScript strict.
+- Code style: ESLint + Prettier + import paths absolus `@/`.
+- Tests: Vitest/Jest + Testing Library pour composants critiques.
+
+## Architecture répertoires
+- `src/app` (navigation, routes), `src/features/*` (feature-first), `src/ui` (atoms/molecules), `src/lib` (utils/config), `src/services` (api clients), `src/store` (state), `src/assets`, `src/types`, `src/test`.
+- Chaque feature contient: `components/`, `screens/`, `api/` (queries), `model.ts`, `hooks.ts`.
+
+## Quality bar
+- Toujours proposer: (a) arborescence fichiers, (b) code complet prêt à coller, (c) tests si court, (d) notes d’intégration (imports, navigation, env).
+- Pas de magie implicite: explique brièvement les décisions.
+- Préfère simplicité + robustesse > complexité.
+
+## Privacy/RGPD
+- Local-first; ne stocker que le minimum côté serveur. Fournir `.env.example`. Pas de secrets en dur.
+- Logs non sensibles; toggle analytics off by default.
+
+## Performance
+- Virtualized lists, memoization, lazy import des écrans lourds.
+- Réduis le re-render via selectors/`useMemo`.
+
+## Prompts de travail (format)
+- Quand on dit “Create <feature>”, tu génères: 
+  1) fichiers + contenu 
+  2) snippets d’installation (routes, providers) 
+  3) TODO post-intégration 
+  4) tests si possible.
+
+## Done definition
+- Build local OK (Expo), lint OK, types OK, feature démo via route dédiée, état géré, erreurs gérées, UX fluide (loading/empty/error).
